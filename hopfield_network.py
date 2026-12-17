@@ -125,23 +125,17 @@ def get_winky():
     return arr3
 
 def remember(noisy_arr, weights):
-    used = np.array([-1])
     r = random.randint(0, 255)
     flipped = 0
     changed = True
-
-    while(changed):
+    while changed:
         hold = False
-        for i in range(len(noisy_arr)**2):
-            r = random.randint(0, 255)
-            while (r) in used:
-                r = random.randint(0, 255)
-            np.append(used, r)
-            col = r % 16
-            row = r // 16
+        for r in random.sample(range(noisy_arr.size), noisy_arr.size):
+            col = r % len(noisy_arr)
+            row = r // len(noisy_arr)
             sum = get_sum(row, col, noisy_arr, weights)
             before = noisy_arr[row][col]
-            noisy_arr[row][col] = 1 if sum > 0 else -1 # discrete flips
+            noisy_arr[row][col] = 1 if sum > 0 else -1 if sum < 0 else before # discrete flips
             flipped += 0 if noisy_arr[row][col] == before else 1
             if noisy_arr[row][col] != before:
                 hold = True
